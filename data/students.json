@@ -1,0 +1,331 @@
+[
+  {
+    "id": "STU002",
+    "name": "Sarah Connor",
+    "email": "sarah.connor@academy.edu",
+    "rollNumber": "R11B04",
+    "class": "Class 11B",
+    "attendance": 98,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 18,
+        "ca1": 20,
+        "ca2": 22,
+        "ca3": 19,
+        "endSem": 40
+      },
+      "physics": {
+        "midSem": 20,
+        "ca1": 23,
+        "ca2": 21,
+        "ca3": 24,
+        "endSem": 44
+      },
+      "chemistry": {
+        "midSem": 19,
+        "ca1": 22,
+        "ca2": 20,
+        "ca3": 21,
+        "endSem": 42
+      },
+      "english": {
+        "midSem": 25,
+        "ca1": 26,
+        "ca2": 27,
+        "ca3": 24,
+        "endSem": 50
+      },
+      "computerScience": {
+        "midSem": 30,
+        "ca1": 24,
+        "ca2": 30,
+        "ca3": 20,
+        "endSem": 59
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU003",
+    "name": "James Carter",
+    "email": "james.carter@academy.edu",
+    "rollNumber": "R10A15",
+    "class": "Class 10A",
+    "attendance": 65.4,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 10,
+        "ca1": 12,
+        "ca2": 14,
+        "ca3": 8,
+        "endSem": 24
+      },
+      "physics": {
+        "midSem": 12,
+        "ca1": 15,
+        "ca2": 13,
+        "ca3": 10,
+        "endSem": 28
+      },
+      "chemistry": {
+        "midSem": 11,
+        "ca1": 13,
+        "ca2": 12,
+        "ca3": 9,
+        "endSem": 26
+      },
+      "english": {
+        "midSem": 14,
+        "ca1": 16,
+        "ca2": 15,
+        "ca3": 12,
+        "endSem": 30
+      },
+      "computerScience": {
+        "midSem": 12,
+        "ca1": 14,
+        "ca2": 13,
+        "ca3": 11,
+        "endSem": 27
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU004",
+    "name": "Emily Watson",
+    "email": "emily.watson@academy.edu",
+    "rollNumber": "R12C09",
+    "class": "Class 12C",
+    "attendance": 96.8,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 28,
+        "ca1": 29,
+        "ca2": 27,
+        "ca3": 28,
+        "endSem": 56
+      },
+      "physics": {
+        "midSem": 29,
+        "ca1": 30,
+        "ca2": 28,
+        "ca3": 29,
+        "endSem": 58
+      },
+      "chemistry": {
+        "midSem": 27,
+        "ca1": 28,
+        "ca2": 29,
+        "ca3": 26,
+        "endSem": 55
+      },
+      "english": {
+        "midSem": 26,
+        "ca1": 27,
+        "ca2": 28,
+        "ca3": 25,
+        "endSem": 54
+      },
+      "computerScience": {
+        "midSem": 29,
+        "ca1": 30,
+        "ca2": 29,
+        "ca3": 28,
+        "endSem": 57
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU005",
+    "name": "Bruce Wayne",
+    "email": "bruce.wayne@academy.edu",
+    "rollNumber": "R12A24",
+    "class": "Class 12A",
+    "attendance": 71.7,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 28,
+        "ca1": 30,
+        "ca2": 29,
+        "ca3": 27,
+        "endSem": 58
+      },
+      "physics": {
+        "midSem": 26,
+        "ca1": 28,
+        "ca2": 27,
+        "ca3": 25,
+        "endSem": 55
+      },
+      "chemistry": {
+        "midSem": 25,
+        "ca1": 27,
+        "ca2": 26,
+        "ca3": 24,
+        "endSem": 53
+      },
+      "english": {
+        "midSem": 22,
+        "ca1": 25,
+        "ca2": 24,
+        "ca3": 20,
+        "endSem": 48
+      },
+      "computerScience": {
+        "midSem": 30,
+        "ca1": 30,
+        "ca2": 30,
+        "ca3": 29,
+        "endSem": 60
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU006",
+    "name": "Diana Prince",
+    "email": "diana.prince@academy.edu",
+    "rollNumber": "R11B01",
+    "class": "Class 11B",
+    "attendance": 99.4,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 27,
+        "ca1": 28,
+        "ca2": 27,
+        "ca3": 26,
+        "endSem": 55
+      },
+      "physics": {
+        "midSem": 28,
+        "ca1": 29,
+        "ca2": 28,
+        "ca3": 27,
+        "endSem": 57
+      },
+      "chemistry": {
+        "midSem": 28,
+        "ca1": 28,
+        "ca2": 29,
+        "ca3": 27,
+        "endSem": 56
+      },
+      "english": {
+        "midSem": 29,
+        "ca1": 30,
+        "ca2": 29,
+        "ca3": 28,
+        "endSem": 58
+      },
+      "computerScience": {
+        "midSem": 26,
+        "ca1": 27,
+        "ca2": 28,
+        "ca3": 25,
+        "endSem": 54
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU007",
+    "name": "Peter Parker",
+    "email": "peter.parker@academy.edu",
+    "rollNumber": "R10A08",
+    "class": "Class 10A",
+    "attendance": 69.2,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 22,
+        "ca1": 24,
+        "ca2": 23,
+        "ca3": 20,
+        "endSem": 46
+      },
+      "physics": {
+        "midSem": 28,
+        "ca1": 29,
+        "ca2": 30,
+        "ca3": 27,
+        "endSem": 58
+      },
+      "chemistry": {
+        "midSem": 21,
+        "ca1": 23,
+        "ca2": 22,
+        "ca3": 19,
+        "endSem": 44
+      },
+      "english": {
+        "midSem": 16,
+        "ca1": 18,
+        "ca2": 17,
+        "ca3": 14,
+        "endSem": 35
+      },
+      "computerScience": {
+        "midSem": 25,
+        "ca1": 27,
+        "ca2": 26,
+        "ca3": 24,
+        "endSem": 52
+      }
+    },
+    "status": "Active"
+  },
+  {
+    "id": "STU008",
+    "name": "Tony Stark",
+    "email": "tony.stark@academy.edu",
+    "rollNumber": "R12C01",
+    "class": "Class 12C",
+    "attendance": 81.2,
+    "presentToday": true,
+    "marks": {
+      "math": {
+        "midSem": 30,
+        "ca1": 30,
+        "ca2": 30,
+        "ca3": 28,
+        "endSem": 60
+      },
+      "physics": {
+        "midSem": 30,
+        "ca1": 30,
+        "ca2": 30,
+        "ca3": 29,
+        "endSem": 60
+      },
+      "chemistry": {
+        "midSem": 28,
+        "ca1": 29,
+        "ca2": 30,
+        "ca3": 27,
+        "endSem": 57
+      },
+      "english": {
+        "midSem": 18,
+        "ca1": 20,
+        "ca2": 19,
+        "ca3": 16,
+        "endSem": 38
+      },
+      "computerScience": {
+        "midSem": 30,
+        "ca1": 30,
+        "ca2": 30,
+        "ca3": 30,
+        "endSem": 60
+      }
+    },
+    "status": "Active"
+  }
+]

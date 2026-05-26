@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex | Student Management Portal</title>
+  <meta name="description" content="A state-of-the-art administrative dashboard for academic institutions, managing enrollment, attendance records, and grade sheets with glassmorphism visual design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Apex Academy</span>
+        <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-target="dashboard" id="btn-nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="menu-item" data-target="students" id="btn-nav-students">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Students Directory</span>
+        </button>
+
+        <button class="menu-item" data-target="attendance" id="btn-nav-attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Attendance Panel</span>
+        </button>
+
+        <button class="menu-item" data-target="marks" id="btn-nav-marks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Grades & Performance</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <span class="theme-icon moon-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-icon sun-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="toggle-text">Dark Mode</span>
+        </button>
+
+        <div class="user-profile">
+          <div class="avatar-circle">AD</div>
+          <div class="profile-details">
+            <div class="username">Admin Principal</div>
+            <div class="user-role">Super Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Content Panel -->
+    <main class="app-main">
+      
+      <!-- Topbar Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-info">
+            <h1 class="page-title" id="pageTitle">Admin Dashboard</h1>
+            <p class="current-date" id="currentDate">Tuesday, May 26, 2026</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="globalSearchInput" placeholder="Quick search..." aria-label="Quick search portal">
+          </div>
+          <button class="quick-action-btn primary" id="quickAddStudentBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Student</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-content">
+
+        <!-- 1. DASHBOARD PANEL -->
+        <section id="dashboard-section" class="view-section active">
+          <!-- Overview Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card theme-gradient-1">
+              <div class="card-glass-overlay"></div>
+              <div class="card-content">
+                <div class="metric-header">
+                  <span class="metric-label">Total Enrollment</span>
+                  <div class="metric-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                </div>
+                <div class="metric-value" id="stat-total-students">0</div>
+                <div class="metric-footer">
+                  <span class="trend-positive">↑ Active Directory</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card theme-gradient-2">
+              <div class="card-glass-overlay"></div>
+              <div class="card-content">
+                <div class="metric-header">
+                  <span class="metric-label">Average Attendance</span>
+                  <div class="metric-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="metric-value" id="stat-avg-attendance">0%</div>
+                <div class="metric-footer">
+                  <span class="trend-neutral">Target Bench: 90%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card theme-gradient-3">
+              <div class="card-glass-overlay"></div>
+              <div class="card-content">
+                <div class="metric-header">
+                  <span class="metric-label">Semester 1 Avg (GPA)</span>
+                  <div class="metric-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="metric-value" id="stat-avg-marks">0%</div>
+                <div class="metric-footer">
+                  <span class="trend-positive">Class Quality Rating</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card theme-gradient-4">
+              <div class="card-glass-overlay"></div>
+              <div class="card-content">
+                <div class="metric-header">
+                  <span class="metric-label">Top Performer</span>
+                  <div class="metric-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="8" r="7"></circle>
+                      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="metric-value scroll-text" id="stat-top-student">-</div>
+                <div class="metric-footer">
+                  <span class="trend-premium" id="stat-top-gpa">0% Avg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analysis Row -->
+          <div class="dashboard-analysis">
+            <!-- Subject Performance -->
+            <div class="analysis-card panel-glass">
+              <h3 class="panel-title">Subject Performance (Semester 1)</h3>
+              <p class="panel-subtitle">Average score out of 100 maximum points per subject curriculum</p>
+              <div class="subject-graph-container" id="subjectGraphContainer">
+                <!-- Dynamic SVG Bars populated in JS -->
+              </div>
+            </div>
+
+            <!-- Warning List / Quick Feed -->
+            <div class="analysis-card panel-glass">
+              <h3 class="panel-title">Action Center</h3>
+              <p class="panel-subtitle">Students with critical attendance values under 75%</p>
+              <div class="warning-list" id="warningListContainer">
+                <!-- Dynamic warnings populated in JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDENTS DIRECTORY PANEL -->
+        <section id="students-section" class="view-section">
+          <div class="panel-glass filter-bar-panel">
+            <div class="filter-controls">
+              <div class="input-group">
+                <label for="filter-class">Filter by Grade</label>
+                <select id="filter-class">
+                  <option value="all">All Classes</option>
+                  <option value="Class 10A">Class 10A</option>
+                  <option value="Class 11B">Class 11B</option>
+                  <option value="Class 12A">Class 12A</option>
+                  <option value="Class 12C">Class 12C</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="filter-performance">Performance Tier</label>
+                <select id="filter-performance">
+                  <option value="all">All Tiers</option>
+                  <option value="top">Top Performers (> 90%)</option>
+                  <option value="passing">Passing (50% - 90%)</option>
+                  <option value="at-risk">At-Risk (< 50%)</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="filter-attendance">Attendance Status</label>
+                <select id="filter-attendance">
+                  <option value="all">All Ranges</option>
+                  <option value="excellent">Excellent (>= 90%)</option>
+                  <option value="good">Standard (75% - 90%)</option>
+                  <option value="warning">Critical Alert (< 75%)</option>
+                </select>
+              </div>
+
+              <button class="reset-filter-btn" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+
+          <div class="panel-glass table-container">
+            <table class="students-table" id="studentsTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Student Profile <span class="sort-icon">⇅</span></th>
+                  <th class="sortable" data-sort="rollNumber">Roll No. <span class="sort-icon">⇅</span></th>
+                  <th class="sortable" data-sort="class">Grade Class <span class="sort-icon">⇅</span></th>
+                  <th class="sortable" data-sort="attendance">Attendance <span class="sort-icon">⇅</span></th>
+                  <th class="sortable" data-sort="averageMarks">Overall Avg <span class="sort-icon">⇅</span></th>
+                  <th>Status</th>
+                  <th class="actions-header">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+            <div class="empty-state" id="studentsEmptyState" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              <p>No student records matched your specified search query or filter thresholds.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ATTENDANCE REGISTRY -->
+        <section id="attendance-section" class="view-section">
+          <div class="panel-glass header-summary-bar">
+            <div>
+              <h2 class="section-heading">Daily Roll Call Registry</h2>
+              <p class="section-subheading">Review cumulative records and instantly mark today's attendance for each student below.</p>
+            </div>
+            <div class="registry-stats">
+              <span class="registry-badge">Total Present Today: <strong id="todayPresentCount">0</strong></span>
+            </div>
+          </div>
+
+          <div class="panel-glass table-container">
+            <table class="students-table">
+              <thead>
+                <tr>
+                  <th>Student Info</th>
+                  <th>Grade Class</th>
+                  <th>Global History %</th>
+                  <th>Current Health</th>
+                  <th class="center-header">Daily Roll Check</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. GRADES AND PERFORMANCE PORTAL -->
+        <section id="marks-section" class="view-section">
+          <div class="panel-glass header-summary-bar">
+            <div>
+              <h2 class="section-heading">Semester 1 Academic Report</h2>
+              <p class="section-subheading">Fine-tune grade points and test scores (0-100 scale per subject). Combined maximum possible total score is 500.</p>
+            </div>
+          </div>
+
+          <div class="marks-grid-wrapper">
+            <!-- Student Selector List -->
+            <div class="panel-glass student-picker-panel">
+              <h3 class="panel-title mb-10">Select Student</h3>
+              <div class="picker-search">
+                <input type="text" id="marksSearchInput" placeholder="Filter selection list..." aria-label="Filter grade student list">
+              </div>
+              <ul class="picker-list" id="marksStudentPicker">
+                <!-- Dynamic student list item tabs -->
+              </ul>
+            </div>
+
+            <!-- Subject Scores Editor Panel -->
+            <div class="panel-glass scores-editor-panel" id="scoresEditorPanel">
+              <div class="editor-placeholder" id="editorPlaceholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <p>Select a student from the sidebar directory list to manage and edit academic grades.</p>
+              </div>
+
+              <div class="editor-content" id="editorMainContent" style="display:none;">
+                <div class="editor-header">
+                  <div class="editor-student-info">
+                    <div class="editor-avatar" id="editorAvatar">JD</div>
+                    <div>
+                      <h3 class="editor-name" id="editorName">-</h3>
+                      <span class="editor-meta" id="editorMeta">-</span>
+                    </div>
+                  </div>
+                  <div class="grade-badge-large" id="editorGradeBadge">A+</div>
+                </div>
+
+                <div class="scores-form">
+                  
+                  <!-- 1. Mathematics Card -->
+                  <div class="subject-editor-card active" id="card-math">
+                    <div class="subject-card-header" onclick="toggleSubjectAccordion('math')">
+                      <div class="subject-card-title-group">
+                        <span class="subject-card-title">Mathematics</span>
+                        <span class="subject-card-subtitle" id="summary-math">Mid: 0 | CA (Best 2): 0 | End: 0</span>
+                      </div>
+                      <div class="subject-card-badge-group">
+                        <span class="subject-badge" id="badge-math">0 / 100 (F)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-arrow">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="subject-card-body" id="body-math" style="display: block;">
+                      <div class="components-grid">
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">Mid-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-math-mid">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-math-mid" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-math-mid">Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 1 (Test 1)</span>
+                            <span class="component-value-display"><strong id="val-math-ca1">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-math-ca1" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 2 (Test 2)</span>
+                            <span class="component-value-display"><strong id="val-math-ca2">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-math-ca2" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 3 (Test 3)</span>
+                            <span class="component-value-display"><strong id="val-math-ca3">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-math-ca3" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-math-ca">CA (Best 2) Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">End-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-math-end">0</strong> / 60</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-math-end" min="0" max="60" value="0">
+                          <span class="component-weight-indicator" id="weight-math-end">Weight: 0.0 / 45</span>
+                        </div>
+                      </div>
+                      <div class="subject-breakdown-box">
+                        <span class="breakdown-title">Subject Weight Breakdown</span>
+                        <div class="breakdown-details">
+                          <span class="breakdown-item">Attendance: <strong id="breakdown-math-attendance">0 / 5</strong></span>
+                          <span class="breakdown-item">CA (Best 2): <strong id="breakdown-math-ca">0 / 25</strong></span>
+                          <span class="breakdown-item">Mid: <strong id="breakdown-math-mid">0 / 25</strong></span>
+                          <span class="breakdown-item">End: <strong id="breakdown-math-end">0 / 45</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. Physics Card -->
+                  <div class="subject-editor-card" id="card-physics">
+                    <div class="subject-card-header" onclick="toggleSubjectAccordion('physics')">
+                      <div class="subject-card-title-group">
+                        <span class="subject-card-title">Physics</span>
+                        <span class="subject-card-subtitle" id="summary-physics">Mid: 0 | CA (Best 2): 0 | End: 0</span>
+                      </div>
+                      <div class="subject-card-badge-group">
+                        <span class="subject-badge" id="badge-physics">0 / 100 (F)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-arrow">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="subject-card-body" id="body-physics" style="display: none;">
+                      <div class="components-grid">
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">Mid-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-physics-mid">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-physics-mid" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-physics-mid">Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 1 (Test 1)</span>
+                            <span class="component-value-display"><strong id="val-physics-ca1">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-physics-ca1" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 2 (Test 2)</span>
+                            <span class="component-value-display"><strong id="val-physics-ca2">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-physics-ca2" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 3 (Test 3)</span>
+                            <span class="component-value-display"><strong id="val-physics-ca3">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-physics-ca3" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-physics-ca">CA (Best 2) Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">End-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-physics-end">0</strong> / 60</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-physics-end" min="0" max="60" value="0">
+                          <span class="component-weight-indicator" id="weight-physics-end">Weight: 0.0 / 45</span>
+                        </div>
+                      </div>
+                      <div class="subject-breakdown-box">
+                        <span class="breakdown-title">Subject Weight Breakdown</span>
+                        <div class="breakdown-details">
+                          <span class="breakdown-item">Attendance: <strong id="breakdown-physics-attendance">0 / 5</strong></span>
+                          <span class="breakdown-item">CA (Best 2): <strong id="breakdown-physics-ca">0 / 25</strong></span>
+                          <span class="breakdown-item">Mid: <strong id="breakdown-physics-mid">0 / 25</strong></span>
+                          <span class="breakdown-item">End: <strong id="breakdown-physics-end">0 / 45</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3. Chemistry Card -->
+                  <div class="subject-editor-card" id="card-chemistry">
+                    <div class="subject-card-header" onclick="toggleSubjectAccordion('chemistry')">
+                      <div class="subject-card-title-group">
+                        <span class="subject-card-title">Chemistry</span>
+                        <span class="subject-card-subtitle" id="summary-chemistry">Mid: 0 | CA (Best 2): 0 | End: 0</span>
+                      </div>
+                      <div class="subject-card-badge-group">
+                        <span class="subject-badge" id="badge-chemistry">0 / 100 (F)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-arrow">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="subject-card-body" id="body-chemistry" style="display: none;">
+                      <div class="components-grid">
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">Mid-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-chemistry-mid">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-chemistry-mid" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-chemistry-mid">Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 1 (Test 1)</span>
+                            <span class="component-value-display"><strong id="val-chemistry-ca1">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-chemistry-ca1" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 2 (Test 2)</span>
+                            <span class="component-value-display"><strong id="val-chemistry-ca2">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-chemistry-ca2" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 3 (Test 3)</span>
+                            <span class="component-value-display"><strong id="val-chemistry-ca3">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-chemistry-ca3" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-chemistry-ca">CA (Best 2) Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">End-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-chemistry-end">0</strong> / 60</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-chemistry-end" min="0" max="60" value="0">
+                          <span class="component-weight-indicator" id="weight-chemistry-end">Weight: 0.0 / 45</span>
+                        </div>
+                      </div>
+                      <div class="subject-breakdown-box">
+                        <span class="breakdown-title">Subject Weight Breakdown</span>
+                        <div class="breakdown-details">
+                          <span class="breakdown-item">Attendance: <strong id="breakdown-chemistry-attendance">0 / 5</strong></span>
+                          <span class="breakdown-item">CA (Best 2): <strong id="breakdown-chemistry-ca">0 / 25</strong></span>
+                          <span class="breakdown-item">Mid: <strong id="breakdown-chemistry-mid">0 / 25</strong></span>
+                          <span class="breakdown-item">End: <strong id="breakdown-chemistry-end">0 / 45</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4. Computer Science Card -->
+                  <div class="subject-editor-card" id="card-computerScience">
+                    <div class="subject-card-header" onclick="toggleSubjectAccordion('computerScience')">
+                      <div class="subject-card-title-group">
+                        <span class="subject-card-title">Computer Science</span>
+                        <span class="subject-card-subtitle" id="summary-computerScience">Mid: 0 | CA (Best 2): 0 | End: 0</span>
+                      </div>
+                      <div class="subject-card-badge-group">
+                        <span class="subject-badge" id="badge-computerScience">0 / 100 (F)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-arrow">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="subject-card-body" id="body-computerScience" style="display: none;">
+                      <div class="components-grid">
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">Mid-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-computerScience-mid">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-computerScience-mid" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-computerScience-mid">Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 1 (Test 1)</span>
+                            <span class="component-value-display"><strong id="val-computerScience-ca1">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-computerScience-ca1" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 2 (Test 2)</span>
+                            <span class="component-value-display"><strong id="val-computerScience-ca2">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-computerScience-ca2" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 3 (Test 3)</span>
+                            <span class="component-value-display"><strong id="val-computerScience-ca3">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-computerScience-ca3" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-computerScience-ca">CA (Best 2) Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">End-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-computerScience-end">0</strong> / 60</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-computerScience-end" min="0" max="60" value="0">
+                          <span class="component-weight-indicator" id="weight-computerScience-end">Weight: 0.0 / 45</span>
+                        </div>
+                      </div>
+                      <div class="subject-breakdown-box">
+                        <span class="breakdown-title">Subject Weight Breakdown</span>
+                        <div class="breakdown-details">
+                          <span class="breakdown-item">Attendance: <strong id="breakdown-computerScience-attendance">0 / 5</strong></span>
+                          <span class="breakdown-item">CA (Best 2): <strong id="breakdown-computerScience-ca">0 / 25</strong></span>
+                          <span class="breakdown-item">Mid: <strong id="breakdown-computerScience-mid">0 / 25</strong></span>
+                          <span class="breakdown-item">End: <strong id="breakdown-computerScience-end">0 / 45</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 5. English Literature Card -->
+                  <div class="subject-editor-card" id="card-english">
+                    <div class="subject-card-header" onclick="toggleSubjectAccordion('english')">
+                      <div class="subject-card-title-group">
+                        <span class="subject-card-title">English Literature</span>
+                        <span class="subject-card-subtitle" id="summary-english">Mid: 0 | CA (Best 2): 0 | End: 0</span>
+                      </div>
+                      <div class="subject-card-badge-group">
+                        <span class="subject-badge" id="badge-english">0 / 100 (F)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-arrow">
+                          <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="subject-card-body" id="body-english" style="display: none;">
+                      <div class="components-grid">
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">Mid-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-english-mid">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-english-mid" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-english-mid">Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 1 (Test 1)</span>
+                            <span class="component-value-display"><strong id="val-english-ca1">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-english-ca1" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 2 (Test 2)</span>
+                            <span class="component-value-display"><strong id="val-english-ca2">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-english-ca2" min="0" max="30" value="0">
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">CA 3 (Test 3)</span>
+                            <span class="component-value-display"><strong id="val-english-ca3">0</strong> / 30</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-english-ca3" min="0" max="30" value="0">
+                          <span class="component-weight-indicator" id="weight-english-ca">CA (Best 2) Weight: 0.0 / 25</span>
+                        </div>
+                        <div class="component-input-group">
+                          <div class="component-label-row">
+                            <span class="component-label">End-Sem Exam</span>
+                            <span class="component-value-display"><strong id="val-english-end">0</strong> / 60</span>
+                          </div>
+                          <input type="range" class="component-slider" id="slider-english-end" min="0" max="60" value="0">
+                          <span class="component-weight-indicator" id="weight-english-end">Weight: 0.0 / 45</span>
+                        </div>
+                      </div>
+                      <div class="subject-breakdown-box">
+                        <span class="breakdown-title">Subject Weight Breakdown</span>
+                        <div class="breakdown-details">
+                          <span class="breakdown-item">Attendance: <strong id="breakdown-english-attendance">0 / 5</strong></span>
+                          <span class="breakdown-item">CA (Best 2): <strong id="breakdown-english-ca">0 / 25</strong></span>
+                          <span class="breakdown-item">Mid: <strong id="breakdown-english-mid">0 / 25</strong></span>
+                          <span class="breakdown-item">End: <strong id="breakdown-english-end">0 / 45</strong></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="editor-actions">
+                    <button class="quick-action-btn secondary" id="resetScoresBtn">Revert Scores</button>
+                    <button class="quick-action-btn primary" id="saveScoresBtn">Save & Calculate Grade</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Overlay & Modals -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      
+      <!-- Student Form Modal (Add / Edit) -->
+      <div class="modal-card panel-glass" id="studentFormModal">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modalTitleText">Add New Student Entry</h3>
+          <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <form class="modal-body" id="studentEntryForm">
+          <input type="hidden" id="student-id-field">
+          
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="student-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="student-name" required placeholder="e.g. Johnathan Doe" aria-required="true">
+            </div>
+            <div class="form-group flex-1">
+              <label for="student-email">Institutional Email <span class="req">*</span></label>
+              <input type="email" id="student-email" required placeholder="john.doe@academy.edu" aria-required="true">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="student-roll">Roll Number <span class="req">*</span></label>
+              <input type="text" id="student-roll" required placeholder="e.g. R12A05" aria-required="true">
+            </div>
+            <div class="form-group flex-1">
+              <label for="student-class">Class Group <span class="req">*</span></label>
+              <select id="student-class" required aria-required="true">
+                <option value="" disabled selected>Select class group...</option>
+                <option value="Class 10A">Class 10A</option>
+                <option value="Class 11B">Class 11B</option>
+                <option value="Class 12A">Class 12A</option>
+                <option value="Class 12C">Class 12C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label for="student-attendance">Starting Attendance (%)</label>
+              <input type="number" id="student-attendance" min="0" max="100" step="0.1" value="100" placeholder="100">
+            </div>
+            <div class="form-group flex-1">
+              <label for="student-status">Registration Status</label>
+              <select id="student-status">
+                <option value="Active" selected>Active</option>
+                <option value="Suspended">Suspended</option>
+                <option value="Graduated">Graduated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Toggle section to allow adding default marks as well -->
+          <div class="marks-expander">
+            <button type="button" class="expander-trigger" id="expanderTriggerBtn">
+              <span>Academic Grades (Optional Setup)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="expander-icon">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="expander-content" id="expanderContent">
+              <div class="form-row mt-15">
+                <div class="form-group flex-3">
+                  <label for="entry-math">Math</label>
+                  <input type="number" id="entry-math" min="0" max="100" value="0">
+                </div>
+                <div class="form-group flex-3">
+                  <label for="entry-physics">Physics</label>
+                  <input type="number" id="entry-physics" min="0" max="100" value="0">
+                </div>
+                <div class="form-group flex-3">
+                  <label for="entry-chemistry">Chemistry</label>
+                  <input type="number" id="entry-chemistry" min="0" max="100" value="0">
+                </div>
+                <div class="form-group flex-3">
+                  <label for="entry-english">English</label>
+                  <input type="number" id="entry-english" min="0" max="100" value="0">
+                </div>
+                <div class="form-group flex-3">
+                  <label for="entry-cs">CS</label>
+                  <input type="number" id="entry-cs" min="0" max="100" value="0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="quick-action-btn secondary" id="btnCancelForm">Cancel</button>
+            <button type="submit" class="quick-action-btn primary" id="btnSubmitForm">Save Student</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Delete Confirmation Modal -->
+      <div class="modal-card panel-glass dialog-card" id="deleteConfirmModal">
+        <div class="modal-header header-warning">
+          <h3 class="modal-title flex-center gap-10">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="warning-alert-icon">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>Confirm Deletion</span>
+          </h3>
+        </div>
+        <div class="modal-body text-center p-20">
+          <p>Are you absolutely certain you want to permanently delete student <strong id="deleteStudentName">-</strong>?</p>
+          <p class="warning-warning-subtext">This will delete all corresponding grades, attendance indices, and database registration records immediately. This operation is irreversible.</p>
+        </div>
+        <div class="modal-actions flex-end p-15">
+          <button type="button" class="quick-action-btn secondary" id="deleteCancelBtn">Cancel</button>
+          <button type="button" class="quick-action-btn danger" id="deleteConfirmBtn">Permanently Delete</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+      <div class="toast-indicator"></div>
+      <div class="toast-text" id="notificationText">Record updated successfully.</div>
+    </div>
+
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
